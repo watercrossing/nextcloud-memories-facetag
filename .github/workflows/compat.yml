@@ -38,6 +38,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v10.4.0
+        with:
+          enable-cache: false
       # Fetch the photos once here, so the matrix jobs restore them rather than all asking
       # Wikimedia Commons at once (it rate-limits)
       - name: Cache photo set
@@ -96,6 +98,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v10.4.0
+        with:
+          enable-cache: false
 
       # Release tarballs and Recognize's native runtime (node, CPU libtensorflow, tfjs-node binding)
       - name: Cache Memories release
@@ -207,6 +211,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v10.4.0
+        with:
+          enable-cache: false
       - name: Cache Chromium and PhotoSwipe
         uses: actions/cache@v6
         with:
@@ -237,6 +243,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v10.4.0
+        with:
+          enable-cache: false
       - name: Cache photo set
         uses: actions/cache@v6
         with:
