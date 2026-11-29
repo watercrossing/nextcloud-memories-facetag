@@ -44,7 +44,7 @@ jobs:
     # mostly waiting for the dispatched matrix (9–11 min a cell, in parallel)
     timeout-minutes: 180
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Watch
         env:
           GH_TOKEN: ${{ github.token }}

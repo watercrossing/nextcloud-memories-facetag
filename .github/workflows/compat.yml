@@ -36,13 +36,13 @@ jobs:
     outputs:
       matrix: ${{ steps.m.outputs.matrix }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v6
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.0
       # Fetch the photos once here, so the matrix jobs restore them rather than all asking
       # Wikimedia Commons at once (it rate-limits)
       - name: Cache photo set
         id: photos
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: .cache/photos
           key: photos-${{ hashFiles('tests/data/manifest.json', 'tests/data/fetch.py') }}
@@ -94,30 +94,30 @@ jobs:
       UI_ARTIFACTS: ${{ github.workspace }}/ui-artifacts
       MODEL_REPORT: ${{ github.workspace }}/model-report.json
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v6
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.0
 
       # Release tarballs and Recognize's native runtime (node, CPU libtensorflow, tfjs-node binding)
       - name: Cache Memories release
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: .cache/apps/memories-${{ matrix.memories }}.tar.gz
           key: app-memories-${{ matrix.memories }}
       - name: Cache Recognize release and runtime
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             .cache/apps/recognize-${{ matrix.recognize }}.tar.gz
             .cache/runtime
           key: app-recognize-${{ matrix.recognize }}-runtime-v1
       - name: Cache photo set
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: .cache/photos
           key: photos-${{ hashFiles('tests/data/manifest.json', 'tests/data/fetch.py') }}
 
       - name: Cache Chromium for Playwright
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ hashFiles('tests/ci/stack.sh') }}
@@ -179,7 +179,7 @@ jobs:
         run: tests/ci/stack.sh logs ci-logs
       - name: Upload logs
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: logs-nc${{ matrix.nextcloud }}-memories${{ matrix.memories }}-recognize${{ matrix.recognize }}
           path: |
@@ -191,7 +191,7 @@ jobs:
       # or trace.playwright.dev)
       - name: Upload UI failures
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ui-nc${{ matrix.nextcloud }}-memories${{ matrix.memories }}-recognize${{ matrix.recognize }}
           path: ui-artifacts
@@ -205,10 +205,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v6
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.0
       - name: Cache Chromium and PhotoSwipe
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             ~/.cache/ms-playwright
@@ -235,10 +235,10 @@ jobs:
       FACETAG_CACHE: ${{ github.workspace }}/.cache
       NC_PORT: "18080"
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v6
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.0
       - name: Cache photo set
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: .cache/photos
           key: photos-${{ hashFiles('tests/data/manifest.json', 'tests/data/fetch.py') }}
@@ -249,7 +249,7 @@ jobs:
       - run: tests/ci/stack.sh up
       - run: tests/ci/stack.sh dataset
       - run: uv run --no-project --with playwright python tests/readme-media/capture.py
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: readme-media
