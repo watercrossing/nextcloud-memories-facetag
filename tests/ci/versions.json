@@ -7,21 +7,21 @@
     "memories": {
       "34": [
         {
-          "version": "11.1.4",
-          "url": "https://github.com/pulsejet/memories/releases/download/v11.1.4/memories.tar.gz",
-          "sha256": "39b5ec6bf175334432e8c409a0484da866fff903c634942ccb3c41809f906353"
+          "version": "11.1.5",
+          "url": "https://github.com/pulsejet/memories/releases/download/v11.1.5/memories.tar.gz",
+          "sha256": "6017055f9dcb5e6525bb4ad2f3398de918b92ca0d285635b4f4f117028050508"
         }
       ],
       "35": [
         {
+          "version": "11.1.5",
+          "url": "https://github.com/pulsejet/memories/releases/download/v11.1.5/memories.tar.gz",
+          "sha256": "6017055f9dcb5e6525bb4ad2f3398de918b92ca0d285635b4f4f117028050508"
+        },
+        {
           "version": "11.1.4",
           "url": "https://github.com/pulsejet/memories/releases/download/v11.1.4/memories.tar.gz",
           "sha256": "39b5ec6bf175334432e8c409a0484da866fff903c634942ccb3c41809f906353"
-        },
-        {
-          "version": "11.1.3",
-          "url": "https://github.com/pulsejet/memories/releases/download/v11.1.3/memories.tar.gz",
-          "sha256": "c91ed7a0accc165b5c2bc7325724a8c27953da66e0a05e35ba3f8913ee4655cc"
         }
       ]
     },
